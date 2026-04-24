@@ -1,0 +1,40 @@
+// Version: 1.0.0
+type Event__492135844 =
+  {
+    category : Text;
+    date : Text;
+    description : Text;
+    eventType : Text;
+    id : Nat;
+    imageUrl : ?Text;
+    location : Text;
+    title : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Submission__688246233 =
+  {
+    email : Text;
+    id : Nat;
+    interest : Text;
+    message : Text;
+    name : Text;
+    role : Text;
+    timestamp : Int
+  };
+actor {
+  stable events :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Event__492135844]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextEventId : Nat;
+  stable var nextSubmissionId : Nat;
+  stable submissions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Submission__688246233]];
+      var elementIndex : Nat__490723111
+    }
+};

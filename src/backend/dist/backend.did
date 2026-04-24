@@ -1,0 +1,39 @@
+type Submission = 
+ record {
+   email: text;
+   id: nat;
+   interest: text;
+   message: text;
+   name: text;
+   role: text;
+   timestamp: int;
+ };
+type Event = 
+ record {
+   category: text;
+   date: text;
+   description: text;
+   eventType: text;
+   id: nat;
+   imageUrl: opt text;
+   location: text;
+   title: text;
+ };
+service : {
+  addEvent: (newEvent:
+   record {
+     category: text;
+     date: text;
+     description: text;
+     eventType: text;
+     imageUrl: opt text;
+     location: text;
+     title: text;
+   }) -> (nat);
+  getAllEvents: () -> (vec Event) query;
+  getOfflineEvents: () -> (vec Event) query;
+  getOnlineEvents: () -> (vec Event) query;
+  getSubmissions: () -> (vec Submission) query;
+  submitJoinRequest: (name: text, email: text, role: text, interest: 
+   text, message: text) -> (nat);
+}

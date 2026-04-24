@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* SparkMun — Dark mode is the ONLY mode, set as :root defaults */
+    --background: 0.13 0.025 264;
+    --foreground: 0.97 0.003 90;
+    --card: 0.16 0.022 264;
+    --card-foreground: 0.97 0.003 90;
+    --popover: 0.16 0.022 264;
+    --popover-foreground: 0.97 0.003 90;
+    --primary: 0.97 0.003 90;
+    --primary-foreground: 0.13 0.025 264;
+    --secondary: 0.2 0.02 264;
+    --secondary-foreground: 0.97 0.003 90;
+    --muted: 0.2 0.02 264;
+    --muted-foreground: 0.62 0.014 264;
+    --accent: 0.623 0.214 259;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.24 0.018 264;
+    --input: 0.24 0.018 264;
+    --ring: 0.623 0.214 259;
+    --chart-1: 0.623 0.214 259;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.828 0.189 84.429;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.13 0.025 264;
+    --sidebar-foreground: 0.97 0.003 90;
+    --sidebar-primary: 0.97 0.003 90;
+    --sidebar-primary-foreground: 0.13 0.025 264;
+    --sidebar-accent: 0.2 0.02 264;
+    --sidebar-accent-foreground: 0.97 0.003 90;
+    --sidebar-border: 0.24 0.018 264;
+    --sidebar-ring: 0.623 0.214 259;
+
+    /* SparkMun custom tokens */
+    --sparkmun-accent-blue: 0.623 0.214 259;
+    --sparkmun-navy: 0.155 0.025 264;
+    --sparkmun-muted-text: 0.62 0.014 264;
+    --sparkmun-card-shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  /* .dark mirrors :root — always dark, no toggle */
+  .dark {
+    --background: 0.13 0.025 264;
+    --foreground: 0.97 0.003 90;
+    --card: 0.16 0.022 264;
+    --card-foreground: 0.97 0.003 90;
+    --popover: 0.16 0.022 264;
+    --popover-foreground: 0.97 0.003 90;
+    --primary: 0.97 0.003 90;
+    --primary-foreground: 0.13 0.025 264;
+    --secondary: 0.2 0.02 264;
+    --secondary-foreground: 0.97 0.003 90;
+    --muted: 0.2 0.02 264;
+    --muted-foreground: 0.62 0.014 264;
+    --accent: 0.623 0.214 259;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.24 0.018 264;
+    --input: 0.24 0.018 264;
+    --ring: 0.623 0.214 259;
+    --chart-1: 0.623 0.214 259;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.828 0.189 84.429;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.13 0.025 264;
+    --sidebar-foreground: 0.97 0.003 90;
+    --sidebar-primary: 0.97 0.003 90;
+    --sidebar-primary-foreground: 0.13 0.025 264;
+    --sidebar-accent: 0.2 0.02 264;
+    --sidebar-accent-foreground: 0.97 0.003 90;
+    --sidebar-border: 0.24 0.018 264;
+    --sidebar-ring: 0.623 0.214 259;
+    --sparkmun-card-shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Bricolage Grotesque", "Satoshi", sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-satoshi {
+    font-family: "Satoshi", sans-serif;
+  }
+
+  .font-bricolage {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .pill-nav {
+    background: oklch(var(--card) / 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid oklch(var(--border) / 0.6);
+    box-shadow: 0 4px 24px oklch(var(--foreground) / 0.08), 0 1px 4px
+      oklch(var(--foreground) / 0.04);
+  }
+
+  .glass-card {
+    background: oklch(var(--card) / 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid oklch(var(--border) / 0.7);
+    box-shadow: 0 4px 24px oklch(var(--foreground) / 0.06);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Cybernetic Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(160px, auto);
+  gap: 1rem;
+}
+@media (max-width: 900px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.bento-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background: oklch(0.16 0.022 264 / 0.85);
+  border: 1px solid oklch(0.24 0.018 264 / 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.bento-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(99, 102, 241, 0.18) 0%,
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.bento-item:hover::before {
+  opacity: 1;
+}
+.bento-item:hover {
+  border-color: oklch(0.623 0.214 259 / 0.5);
+  transform: translateY(-2px);
+}
+
+@keyframes spring-up {
+  0% {
+    transform: translateY(100%) scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes spring-down {
+  0% {
+    transform: translateY(-100%) scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes hover-wiggle {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+@keyframes crack-shake {
+  0% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+  10% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+  20% {
+    transform: translate(-3px, 0px) rotate(1deg);
+  }
+  30% {
+    transform: translate(3px, 2px) rotate(0deg);
+  }
+  40% {
+    transform: translate(1px, -1px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+  60% {
+    transform: translate(-3px, 1px) rotate(0deg);
+  }
+  70% {
+    transform: translate(3px, 1px) rotate(-1deg);
+  }
+  80% {
+    transform: translate(-1px, -1px) rotate(1deg);
+  }
+  90% {
+    transform: translate(1px, 2px) rotate(0deg);
+  }
+  100% {
+    transform: translate(1px, -2px) rotate(-1deg);
+  }
+}
+@keyframes fall-away {
+  0% {
+    transform: translateY(0) rotate(var(--fall-rotate, 10deg));
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(var(--fall-rotate, 90deg));
+    opacity: 0;
+  }
+}
+@keyframes debris-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(180deg);
+    opacity: 0;
+  }
+}
